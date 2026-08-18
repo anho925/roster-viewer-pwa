@@ -1,11 +1,11 @@
-const CACHE_NAME = "roster-viewer-v1.1.1";
+const CACHE_NAME = "roster-viewer-v1.1.2";
 
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./style.css",
-  "./app.js",
-  "./manifest.webmanifest",
+  "./style.css?v=1.1.2",
+  "./app.js?v=1.1.2",
+  "./manifest.webmanifest?v=1.1.2",
   "./icon-192.png",
   "./icon-512.png"
 ];
@@ -37,27 +37,37 @@ self.addEventListener("fetch", event => {
 
   if (request.method !== "GET") return;
 
+  const url = new URL(request.url);
+
+  // Only manage this GitHub Pages app's own files.
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
   event.respondWith(
-    caches.match(request)
-      .then(cached => {
-        const networkFetch = fetch(request)
-          .then(response => {
-            if (
-              response
-              && response.status === 200
-              && response.type !== "opaque"
-            ) {
-              const copy = response.clone();
+    fetch(request)
+      .then(response => {
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME)
+            .then(cache => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
 
-              caches.open(CACHE_NAME)
-                .then(cache => cache.put(request, copy));
-            }
+        if (cached) return cached;
 
-            return response;
-          })
-          .catch(() => cached);
+        // Navigation fallback when fully offline.
+        if (request.mode === "navigate") {
+          return (
+            await caches.match("./index.html")
+            || await caches.match("./")
+          );
+        }
 
-        return cached || networkFetch;
+        throw new Error("Offline and resource not cached");
       })
   );
 });

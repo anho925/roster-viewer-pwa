@@ -1,4 +1,4 @@
-const APP_VERSION = "1.1.1";
+const APP_VERSION = "1.1.2";
 const STORAGE_ENDPOINT = "roster.endpoint";
 const STORAGE_TOKEN = "roster.token";
 const STORAGE_SNAPSHOT = "roster.snapshot";
@@ -498,7 +498,7 @@ if (cached) {
 
 // Register PWA service worker.
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./service-worker.js")
+  navigator.serviceWorker.register("./service-worker.js?v=1.1.2")
     .then(registration => {
       registration.update().catch(() => {});
     })
