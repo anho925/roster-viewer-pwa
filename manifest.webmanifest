@@ -2,6 +2,7 @@
   "name": "Roster Viewer",
   "short_name": "Roster",
   "description": "Latest synced roster snapshot",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

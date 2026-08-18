@@ -367,3 +367,10 @@ main {
   font-size: 12px;
   opacity: 0.75;
 }
+
+.install-status {
+  margin-top: 5px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+#installButton[hidden] { display: none; }

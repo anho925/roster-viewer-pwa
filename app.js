@@ -1,4 +1,4 @@
-const APP_VERSION = "1.1";
+const APP_VERSION = "1.1.1";
 const STORAGE_ENDPOINT = "roster.endpoint";
 const STORAGE_TOKEN = "roster.token";
 const STORAGE_SNAPSHOT = "roster.snapshot";
@@ -7,6 +7,8 @@ let allProfiles = [];
 let currentSnapshot = null;
 
 const refreshButton = document.getElementById("refreshButton");
+const installButton = document.getElementById("installButton");
+const installStatus = document.getElementById("installStatus");
 const settingsButton = document.getElementById("settingsButton");
 const settingsPanel = document.getElementById("settingsPanel");
 const endpointInput = document.getElementById("endpointInput");
@@ -41,6 +43,66 @@ function makeChip(text, className = "chip") {
 
 function canonicalEndpoint(value) {
   return (value || "").trim();
+}
+
+
+let deferredInstallPrompt = null;
+
+function isStandalone() {
+  return window.matchMedia("(display-mode: standalone)").matches
+    || window.navigator.standalone === true;
+}
+
+function setInstallStatus(text) {
+  if (installStatus) installStatus.textContent = `Install status: ${text}`;
+}
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.hidden = false;
+  setInstallStatus("available — tap Install App");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+  setInstallStatus("installed");
+});
+
+async function triggerInstall() {
+  if (!deferredInstallPrompt) {
+    setInstallStatus("browser is not currently offering an install prompt");
+    return;
+  }
+
+  await deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+
+  setInstallStatus(
+    choice.outcome === "accepted" ? "install accepted" : "install dismissed"
+  );
+
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+}
+
+function diagnoseInstallability() {
+  if (isStandalone()) {
+    installButton.hidden = true;
+    setInstallStatus("already running as an installed app");
+    return;
+  }
+
+  setTimeout(() => {
+    if (isStandalone()) {
+      setInstallStatus("already installed");
+    } else if (deferredInstallPrompt) {
+      setInstallStatus("available — tap Install App");
+    } else {
+      setInstallStatus("not offered by this browser yet");
+    }
+  }, 3500);
 }
 
 function loadSettings() {
@@ -398,6 +460,8 @@ async function refreshLatest() {
   }
 }
 
+installButton.addEventListener("click", triggerInstall);
+
 settingsButton.addEventListener("click", () => {
   settingsPanel.hidden = !settingsPanel.hidden;
 });
@@ -412,6 +476,7 @@ locationFilter.addEventListener("change", renderProfiles);
 sortSelect.addEventListener("change", renderProfiles);
 
 loadSettings();
+diagnoseInstallability();
 
 const cached = loadCachedSnapshot();
 

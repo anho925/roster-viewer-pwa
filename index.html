@@ -14,7 +14,7 @@
     <div>
       <h1>
         Roster Viewer
-        <span class="version">v1.1</span>
+        <span class="version">v1.1.1</span>
       </h1>
       <p>Latest snapshot synced from the home PC.</p>
     </div>
@@ -22,6 +22,9 @@
     <div class="settings-actions">
       <button id="refreshButton" class="primary">
         Refresh latest data
+      </button>
+      <button id="installButton" class="secondary" hidden>
+        Install App
       </button>
       <button id="settingsButton" class="secondary">
         Settings
@@ -98,6 +101,9 @@
         <strong id="statusText">Ready</strong>
         <span id="updatedText">No snapshot loaded yet.</span>
         <div id="offlineText" class="offline-note"></div>
+        <div id="installStatus" class="install-status">
+          Install status: checking…
+        </div>
       </div>
       <div id="countText">0 profiles</div>
     </section>
