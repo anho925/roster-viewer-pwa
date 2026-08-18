@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#222222">
+  <title>Roster Viewer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>
+        Roster Viewer
+        <span class="version">v1.1</span>
+      </h1>
+      <p>Latest snapshot synced from the home PC.</p>
+    </div>
+
+    <div class="settings-actions">
+      <button id="refreshButton" class="primary">
+        Refresh latest data
+      </button>
+      <button id="settingsButton" class="secondary">
+        Settings
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="settingsPanel" class="controls card" hidden>
+      <div class="pwa-settings">
+        <strong>Data connection</strong>
+
+        <label>
+          Google Apps Script web app URL
+          <input
+            id="endpointInput"
+            type="url"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          >
+        </label>
+
+        <label>
+          Access token
+          <input
+            id="tokenInput"
+            type="password"
+            autocomplete="off"
+            placeholder="Paste your private access token"
+          >
+        </label>
+
+        <div class="settings-actions">
+          <button id="saveSettingsButton" class="primary">
+            Save settings
+          </button>
+          <button id="clearSettingsButton" class="secondary">
+            Clear
+          </button>
+        </div>
+
+        <div class="small-note">
+          These values are stored only in this browser on this phone.
+          They are not included in the public PWA files.
+        </div>
+      </div>
+    </section>
+
+    <section class="controls card">
+      <div class="filters">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search name, service, location…"
+        >
+
+        <select id="sourceFilter">
+          <option value="">All sources</option>
+        </select>
+
+        <select id="locationFilter">
+          <option value="">All locations</option>
+        </select>
+
+        <select id="sortSelect">
+          <option value="name">Sort: Name</option>
+          <option value="price">Sort: 1h price</option>
+          <option value="source">Sort: Source</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="status card">
+      <div>
+        <strong id="statusText">Ready</strong>
+        <span id="updatedText">No snapshot loaded yet.</span>
+        <div id="offlineText" class="offline-note"></div>
+      </div>
+      <div id="countText">0 profiles</div>
+    </section>
+
+    <section id="siteStatus" class="site-status"></section>
+    <section id="grid" class="grid"></section>
+
+    <section id="emptyState" class="empty card">
+      <h2>No data yet</h2>
+      <p>
+        Open Settings once, enter your Apps Script endpoint and token,
+        then refresh the latest snapshot.
+      </p>
+    </section>
+  </main>
+
+  <template id="profileTemplate">
+    <article class="profile-card">
+      <a class="image-wrap" target="_blank" rel="noopener">
+        <img loading="lazy" alt="">
+        <div class="image-placeholder">No photo</div>
+        <div class="source-badge"></div>
+      </a>
+
+      <div class="profile-body">
+        <div class="profile-heading">
+          <h2></h2>
+          <div class="location"></div>
+        </div>
+
+        <div class="stats"></div>
+        <div class="prices"></div>
+
+        <div class="video-box">
+          <strong>Video / filming</strong>
+          <div class="video-values"></div>
+        </div>
+
+        <div class="services"></div>
+
+        <a class="original-link" target="_blank" rel="noopener">
+          Open original listing ↗
+        </a>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

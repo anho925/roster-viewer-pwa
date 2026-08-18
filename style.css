@@ -1,0 +1,369 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #15171a;
+  --muted: #6e737b;
+  --border: #e2e5e9;
+  --accent: #111827;
+  --soft: #eef0f3;
+  --ok: #e8f7ee;
+  --zero: #eef0f3;
+  --fail: #fff0e7;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px max(18px, calc((100vw - 1400px) / 2));
+  background: rgba(244,245,247,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 { margin: 0; font-size: 24px; }
+.topbar p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+
+button, input, select { font: inherit; }
+
+.primary {
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary:disabled { opacity: .5; cursor: wait; }
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 18px 60px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.controls {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.site-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 170px 170px 180px;
+  gap: 10px;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  background: white;
+}
+
+.status {
+  margin-top: 14px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.status strong,
+.status span { display: block; }
+
+.status span {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.site-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.status-pill {
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.status-pill.ok { background: var(--ok); }
+.status-pill.zero { background: var(--zero); }
+.status-pill.fail { background: var(--fail); }
+
+.grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.profile-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.image-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #e7e8ea;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.image-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.source-badge {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(17,24,39,.84);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-body { padding: 14px; }
+
+.profile-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.profile-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.location {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.stats,
+.prices,
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.chip {
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+
+.price-chip {
+  background: #f1f5f9;
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.video-box {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 11px;
+  background: #fafafa;
+  border: 1px solid var(--border);
+}
+
+.video-box strong {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.video-values {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.original-link {
+  display: inline-block;
+  margin-top: 13px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.empty {
+  margin-top: 16px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty h2 { margin: 0 0 6px; }
+.empty p { margin: 0; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .topbar { align-items: flex-start; }
+  .topbar h1 { font-size: 20px; }
+  .topbar p { display: none; }
+
+  .filters { grid-template-columns: 1fr; }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .profile-body { padding: 11px; }
+  .profile-heading { display: block; }
+  .location { margin-top: 4px; }
+}
+
+@media (max-width: 430px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+
+.version {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+
+.pwa-settings {
+  display: grid;
+  gap: 10px;
+}
+
+.pwa-settings input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.small-note {
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.secondary {
+  border: 1px solid #bbb;
+  background: white;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+#settingsPanel[hidden] {
+  display: none;
+}
+
+.data-age.fresh {
+  font-weight: 700;
+}
+
+.data-age.stale {
+  font-weight: 700;
+}
+
+.offline-note {
+  font-size: 12px;
+  opacity: 0.75;
+}
